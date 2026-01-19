@@ -1,0 +1,90 @@
+{% extends "enhanced_layout.html" %} {% block title %}Profilim{% endblock %} {%
+block content %}
+<div class="container profile-container">
+  <div class="profile-header">
+    <h1>Hoş geldiniz, {{ current_user.full_name }}!</h1>
+    <p class="profile-email">{{ current_user.email }}</p>
+  </div>
+
+  <div class="profile-content">
+    <div class="profile-info">
+      <h2>Kişisel Bilgiler</h2>
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="info-label">Ad Soyad:</span>
+          <span class="info-value">{{ current_user.full_name }}</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">E-posta:</span>
+          <span class="info-value">{{ current_user.email }}</span>
+        </div>
+        {% if current_user.phone %}
+        <div class="info-item">
+          <span class="info-label">Telefon:</span>
+          <span class="info-value">{{ current_user.phone }}</span>
+        </div>
+        {% endif %} {% if current_user.address %}
+        <div class="info-item">
+          <span class="info-label">Adres:</span>
+          <span class="info-value">{{ current_user.address }}</span>
+        </div>
+        {% endif %} {% if current_user.is_admin %}
+        <div class="info-item">
+          <span class="info-label">Yetki:</span>
+          <span class="info-value admin-badge">Yönetici</span>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="order-history">
+      <h2>Sipariş Geçmişi</h2>
+      {% if orders %}
+      <div class="orders-list">
+        {% for order in orders %}
+        <div class="order-card">
+          <div class="order-header">
+            <span class="order-id">Sipariş #{{ order.id }}</span>
+            <span class="order-date"
+              >{{ order.created_at.strftime('%d.%m.%Y %H:%M') }}</span
+            >
+          </div>
+          <div class="order-info">
+            <div class="order-details">
+              <p>
+                <strong>Toplam:</strong> {{
+                "%.2f"|format(order.total_amount|float) }} TL
+              </p>
+              <p>
+                <strong>Durum:</strong>
+                <span class="status status-{{ order.status }}">
+                  {% if order.status == 'pending' %}Beklemede {% elif
+                  order.status == 'processing' %}İşlemde {% elif order.status ==
+                  'shipped' %}Kargoda {% elif order.status == 'delivered'
+                  %}Teslim Edildi {% elif order.status == 'cancelled' %}İptal
+                  Edildi {% endif %}
+                </span>
+              </p>
+              <p><strong>Ürün Sayısı:</strong> {{ order.item_count }} adet</p>
+            </div>
+            <div class="order-actions">
+              <a
+                href="{{ url_for('order_success', order_id=order.id) }}"
+                class="button-small"
+                >Detayları Gör</a
+              >
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="no-orders">
+        <p>Henüz siparişiniz bulunmuyor.</p>
+        <a href="{{ url_for('index') }}" class="button">Alışverişe Başla</a>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

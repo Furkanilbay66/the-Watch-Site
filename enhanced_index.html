@@ -1,0 +1,71 @@
+{% extends "enhanced_layout.html" %}
+
+{% block title %}Anasayfa{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Zamanın Ötesinde Tasarımlar</h1>
+    {% if not current_user.is_authenticated %}
+    <p>Premium saat koleksiyonumuzu keşfedin. <a href="{{ url_for('register') }}" style="color: var(--accent-color);">Üye olun</a> ve özel fırsatlardan yararlanın!</p>
+    {% endif %}
+</section>
+
+<section class="products-section container">
+    <div class="section-header">
+        <h2 class="section-title">Koleksiyon</h2>
+        
+        <!-- Arama ve Filtreleme -->
+        <div class="search-filters">
+            <form method="GET" action="{{ url_for('index') }}" class="search-form">
+                <div class="search-input-container">
+                    <input type="text" name="search" placeholder="Saat ara..." value="{{ current_search }}" class="search-input">
+                    <button type="submit" class="search-button">🔍</button>
+                </div>
+                
+                <div class="filter-container">
+                    <select name="category" class="category-filter" onchange="this.form.submit()">
+                        <option value="">Tüm Kategoriler</option>
+                        {% for category in categories %}
+                            <option value="{{ category }}" {{ 'selected' if category == current_category }}>{{ category }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                {% if current_search or current_category %}
+                    <a href="{{ url_for('index') }}" class="clear-filters">Filtreleri Temizle</a>
+                {% endif %}
+            </form>
+        </div>
+    </div>
+    
+    {% if products %}
+        <div class="product-grid" id="product-grid">
+            {% for product in products %}
+            <a href="{{ url_for('product_detail', product_id=product.id) }}" class="product-card-link">
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="{{ product.image }}" alt="{{ product.name }}">
+                        {% if product.stock <= 3 %}
+                            <div class="stock-warning">Son {{ product.stock }} adet!</div>
+                        {% endif %}
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">{{ product.name }}</h3>
+                        <p class="product-price">{{ "%.2f"|format(product.price|float) }} TL</p>
+                        <p class="product-category">{{ product.category }}</p>
+                        <p class="product-stock">Stok: {{ product.stock }} adet</p>
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="no-products">
+            <p>{% if current_search or current_category %}Arama kriterlerinize uygun ürün bulunamadı.{% else %}Henüz ürün bulunmuyor.{% endif %}</p>
+            {% if current_search or current_category %}
+                <a href="{{ url_for('index') }}" class="button">Tüm Ürünleri Göster</a>
+            {% endif %}
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

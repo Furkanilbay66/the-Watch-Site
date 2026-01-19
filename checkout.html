@@ -1,0 +1,69 @@
+{% extends "layout.html" %} {% block title %}Ödeme{% endblock %} {% block
+content %}
+<div class="container">
+  <h1 class="section-title">Ödeme</h1>
+  <div class="checkout-container">
+    <div class="checkout-form">
+      <h2>Teslimat Bilgileri</h2>
+      <form
+        id="checkout-form"
+        action="{{ url_for('place_order') }}"
+        method="post"
+      >
+        <div class="form-group">
+          <label>Ad Soyad</label><input type="text" required />
+        </div>
+        <div class="form-group">
+          <label>Adres</label><input type="text" required />
+        </div>
+        <div class="form-group">
+          <label>Telefon</label><input type="tel" required />
+        </div>
+        <h2 style="margin-top: 2rem">Ödeme Bilgileri</h2>
+        <div class="form-group">
+          <label>Kart Üzerindeki İsim</label><input type="text" required />
+        </div>
+        <div class="form-group">
+          <label>Kart Numarası</label
+          ><input type="text" placeholder="---- ---- ---- ----" required />
+        </div>
+        <div style="display: flex; gap: 1rem">
+          <div class="form-group" style="width: 100%">
+            <label>Son Kul. Tar. (AA/YY)</label
+            ><input type="text" placeholder="AA/YY" required />
+          </div>
+          <div class="form-group" style="width: 100%">
+            <label>CVC</label><input type="text" placeholder="---" required />
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="order-summary">
+      <h2>Sipariş Özeti</h2>
+      <div id="checkout-summary-items">
+        {% for item in cart_items %}
+        <div class="order-summary-item">
+          <span>{{ item.name }} x {{ item.quantity }}</span>
+          <span>{{ "%.2f"|format(item.item_total|float) }} TL</span>
+        </div>
+        {% endfor %}
+      </div>
+      <hr style="border-color: var(--secondary-bg); margin: 1rem 0" />
+      <p style="display: flex; justify-content: space-between">
+        <strong>Toplam:</strong
+        ><span id="checkout-total-price"
+          >{{ "%.2f"|format(total_price|float) }} TL</span
+        >
+      </p>
+      <button
+        type="submit"
+        form="checkout-form"
+        class="button"
+        style="width: 100%; margin-top: 1.5rem"
+      >
+        Siparişi Tamamla
+      </button>
+    </div>
+  </div>
+</div>
+{% endblock %}

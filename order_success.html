@@ -1,0 +1,104 @@
+{% extends "enhanced_layout.html" %} {% block title %}Sipariş Başarılı{%
+endblock %} {% block content %}
+<div class="container order-success-container">
+  <div class="success-header">
+    <div class="success-icon">✅</div>
+    <h1>Siparişiniz Başarıyla Alındı!</h1>
+    <p class="order-number">
+      Sipariş Numaranız: <strong>#{{ order.id }}</strong>
+    </p>
+    <p class="success-message">
+      Teşekkür ederiz! Siparişiniz en kısa sürede hazırlanacaktır.
+    </p>
+  </div>
+
+  <div class="order-details-section">
+    <div class="order-summary">
+      <h2>Sipariş Özeti</h2>
+      <div class="order-info-grid">
+        <div class="info-item">
+          <span class="label">Sipariş Tarihi:</span>
+          <span class="value"
+            >{{ order.created_at.strftime('%d.%m.%Y %H:%M') }}</span
+          >
+        </div>
+        <div class="info-item">
+          <span class="label">Toplam Tutar:</span>
+          <span class="value total-amount"
+            >{{ "%.2f"|format(order.total_amount|float) }} TL</span
+          >
+        </div>
+        <div class="info-item">
+          <span class="label">Durum:</span>
+          <span class="value status-badge">Beklemede</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="shipping-info">
+      <h3>Teslimat Bilgileri</h3>
+      <div class="shipping-details">
+        <p><strong>{{ order.shipping_name }}</strong></p>
+        <p>{{ order.shipping_address }}</p>
+        <p>{{ order.shipping_phone }}</p>
+      </div>
+    </div>
+
+    <div class="order-items">
+      <h3>Sipariş Edilen Ürünler</h3>
+      <div class="items-list">
+        {% for item in order_items %}
+        <div class="order-item">
+          <span class="item-name">{{ item.product_name }}</span>
+          <span class="item-quantity">{{ item.quantity }} adet</span>
+          <span class="item-total"
+            >{{ "%.2f"|format((item.price * item.quantity)|float) }} TL</span
+          >
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div class="next-steps">
+    <h3>Sonraki Adımlar</h3>
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-number">1</div>
+        <div class="step-content">
+          <h4>Sipariş Onayı</h4>
+          <p>E-posta adresinize sipariş onay mesajı gönderilecektir.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <div class="step-content">
+          <h4>Hazırlık</h4>
+          <p>Siparişiniz 1-2 iş günü içinde hazırlanacaktır.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <div class="step-content">
+          <h4>Kargo</h4>
+          <p>Ürünleriniz kargoya teslim edildiğinde bilgilendirileceksiniz.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-number">4</div>
+        <div class="step-content">
+          <h4>Teslimat</h4>
+          <p>2-3 iş günü içinde adresinize teslim edilecektir.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="action-buttons">
+    <a href="{{ url_for('profile') }}" class="button">Siparişlerim</a>
+    <a href="{{ url_for('index') }}" class="button button-secondary"
+      >Alışverişe Devam Et</a
+    >
+  </div>
+</div>
+{% endblock %}

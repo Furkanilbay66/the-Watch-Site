@@ -1,0 +1,29 @@
+{% extends "layout.html" %} {% block title %}Anasayfa{% endblock %} {% block
+content %}
+<section class="hero">
+  <h1>Zamanın Ötesinde Tasarımlar</h1>
+</section>
+<section class="products-section container">
+  <h2 class="section-title">Koleksiyon</h2>
+  <div class="product-grid" id="product-grid">
+    {% for product in products %}
+    <a
+      href="{{ url_for('product_detail', product_id=product.id) }}"
+      class="product-card-link"
+    >
+      <div class="product-card">
+        <div class="product-image-container">
+          <img src="{{ product.image }}" alt="{{ product.name }}" />
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">{{ product.name }}</h3>
+          <p class="product-price">
+            {{ "%.2f"|format(product.price|float) }} TL
+          </p>
+        </div>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

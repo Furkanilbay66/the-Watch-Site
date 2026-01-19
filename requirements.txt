@@ -1,0 +1,6 @@
+Flask==2.3.3
+flask-mysql-connector==1.1.0
+mysql-connector-python==8.1.0
+Flask-Login==0.6.3
+Werkzeug==2.3.7
+email-validator==2.1.0

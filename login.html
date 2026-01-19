@@ -1,0 +1,53 @@
+{% extends "enhanced_layout.html" %} {% block title %}Giriş Yap{% endblock %} {%
+block content %}
+<div class="container auth-container">
+  <div class="auth-form-container">
+    <h1 class="auth-title">Giriş Yap</h1>
+    <p class="auth-subtitle">Hesabınıza giriş yaparak alışverişe devam edin</p>
+
+    <form method="POST" class="auth-form">
+      <div class="form-group">
+        <label for="email">E-posta Adresi</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          required
+          value="{{ request.form.email }}"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Şifre</label>
+        <input type="password" id="password" name="password" required />
+      </div>
+
+      <button type="submit" class="button auth-button">Giriş Yap</button>
+    </form>
+
+    <div class="auth-links-bottom">
+      <p>
+        Hesabınız yok mu? <a href="{{ url_for('register') }}">Kayıt olun</a>
+      </p>
+    </div>
+
+    <!-- Demo hesap bilgileri -->
+    <div class="demo-info">
+      <h4>Test için demo hesaplar:</h4>
+      <p><strong>Admin:</strong> admin@asilsaat.com / admin123</p>
+      <p><strong>Kullanıcı:</strong> test@example.com / admin123</p>
+    </div>
+  </div>
+
+  <div class="auth-benefits">
+    <h3>Neden Üye Olmalısınız?</h3>
+    <ul>
+      <li>🚀 Hızlı ve güvenli alışveriş</li>
+      <li>📦 Sipariş takibi</li>
+      <li>💎 Özel fırsatlar</li>
+      <li>🎯 Kişiselleştirilmiş öneriler</li>
+      <li>⭐ Puan kazanma sistemi</li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,113 @@
+{% extends "enhanced_layout.html" %} {% block title %}Kayıt Ol{% endblock %} {%
+block content %}
+<div class="container auth-container">
+  <div class="auth-form-container">
+    <h1 class="auth-title">Hesap Oluştur</h1>
+    <p class="auth-subtitle">
+      Asil Saat ailesine katılın ve özel fırsatlardan yararlanın!
+    </p>
+
+    <form method="POST" class="auth-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="first_name">Ad *</label>
+          <input
+            type="text"
+            id="first_name"
+            name="first_name"
+            required
+            value="{{ request.form.first_name }}"
+          />
+        </div>
+        <div class="form-group">
+          <label for="last_name">Soyad *</label>
+          <input
+            type="text"
+            id="last_name"
+            name="last_name"
+            required
+            value="{{ request.form.last_name }}"
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">E-posta Adresi *</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          required
+          value="{{ request.form.email }}"
+        />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="password">Şifre *</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            required
+            minlength="6"
+          />
+          <small>En az 6 karakter olmalıdır</small>
+        </div>
+        <div class="form-group">
+          <label for="confirm_password">Şifre Tekrar *</label>
+          <input
+            type="password"
+            id="confirm_password"
+            name="confirm_password"
+            required
+            minlength="6"
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Telefon</label>
+        <input
+          type="tel"
+          id="phone"
+          name="phone"
+          placeholder="+90 5XX XXX XX XX"
+          value="{{ request.form.phone }}"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="address">Adres</label>
+        <textarea
+          id="address"
+          name="address"
+          rows="3"
+          placeholder="Teslimat adresinizi giriniz"
+        >
+{{ request.form.address }}</textarea
+        >
+      </div>
+
+      <button type="submit" class="button auth-button">Hesap Oluştur</button>
+    </form>
+
+    <div class="auth-links-bottom">
+      <p>
+        Zaten hesabınız var mı? <a href="{{ url_for('login') }}">Giriş yapın</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="auth-benefits">
+    <h3>Üye Avantajları</h3>
+    <ul>
+      <li>✓ Sipariş geçmişinizi görün</li>
+      <li>✓ Hızlı ödeme seçenekleri</li>
+      <li>✓ Özel indirimler ve kampanyalar</li>
+      <li>✓ Kargo takibi</li>
+      <li>✓ Wishlist oluşturma</li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

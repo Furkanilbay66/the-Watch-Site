@@ -1,0 +1,57 @@
+{% extends "layout.html" %} {% block title %}{{ product.name }}{% endblock %} {%
+block content %}
+<div class="container" style="padding-top: 4rem; padding-bottom: 4rem">
+  <div class="product-detail-container">
+    <div class="product-detail-image">
+      <img src="{{ product.image }}" alt="{{ product.name }}" />
+    </div>
+    <div class="product-detail-info">
+      <h1>{{ product.name }}</h1>
+      <p class="price">{{ "%.2f"|format(product.price|float) }} TL</p>
+      <p class="description">{{ product.description }}</p>
+      <ul class="product-specs">
+        {% for key, value in product.specs.items() %}
+        <li><span>{{ key }}</span><span>{{ value }}</span></li>
+        {% endfor %}
+      </ul>
+      <button class="button" onclick="addToCart({{ product.id }})">
+        Sepete Ekle
+      </button>
+      <p
+        id="add-to-cart-message"
+        style="color: var(--accent-color); margin-top: 1rem; display: none"
+      ></p>
+    </div>
+  </div>
+</div>
+{% endblock %} {% block scripts %}
+<script>
+  async function addToCart(productId) {
+    const response = await fetch(`/api/cart/add/${productId}`, {
+      method: "POST",
+    });
+    const data = await response.json();
+
+    if (data.success) {
+      // Sepet sayacını güncelle
+      const cartCount = document.getElementById("cart-count");
+      const cartIcon = document.getElementById("cart-icon");
+      cartCount.innerText = data.cart_quantity;
+      cartCount.style.display = "flex";
+      cartIcon.style.color = "var(--accent-color)";
+
+      // Başarı mesajı göster
+      const message = document.getElementById("add-to-cart-message");
+      message.innerText = data.message;
+      message.style.display = "block";
+
+      // Mesajı bir süre sonra gizle
+      setTimeout(() => {
+        message.style.display = "none";
+      }, 3000);
+    } else {
+      alert("Bir hata oluştu!");
+    }
+  }
+</script>
+{% endblock %}

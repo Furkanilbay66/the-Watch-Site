@@ -1,0 +1,54 @@
+{% extends "layout.html" %} {% block title %}Alışveriş Sepetim{% endblock %} {%
+block content %}
+<div class="container">
+  <h1 class="section-title">Alışveriş Sepetim</h1>
+  {% if not cart_items %}
+  <div id="cart-empty-message">
+    <p>Sepetinizde henüz ürün bulunmuyor.</p>
+    <a href="{{ url_for('index') }}" class="button" style="margin-top: 1.5rem"
+      >Alışverişe Başla</a
+    >
+  </div>
+  {% else %}
+  <div id="cart-items-container">
+    {% for item in cart_items %}
+    <div class="cart-item">
+      <img src="{{ item.image }}" alt="{{ item.name }}" />
+      <span class="cart-item-title">{{ item.name }}</span>
+      <span class="cart-item-price"
+        >{{ "%.2f"|format(item.item_total|float) }} TL</span
+      >
+      <div class="cart-item-quantity">
+        <form
+          action="{{ url_for('update_cart', product_id=item.id) }}"
+          method="post"
+          style="display: inline"
+        >
+          <input
+            type="number"
+            value="{{ item.quantity }}"
+            min="1"
+            name="quantity"
+            onchange="this.form.submit()"
+          />
+        </form>
+      </div>
+      <form
+        action="{{ url_for('remove_from_cart', product_id=item.id) }}"
+        method="post"
+      >
+        <button type="submit" class="cart-item-remove">&times;</button>
+      </form>
+    </div>
+    {% endfor %}
+  </div>
+  <div id="cart-summary-container">
+    <div class="cart-summary">
+      <h2>Sipariş Özeti</h2>
+      <p>Ara Toplam: <span>{{ "%.2f"|format(total_price|float) }} TL</span></p>
+      <a href="{{ url_for('checkout') }}" class="button">Ödemeye Geç</a>
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
